@@ -1,0 +1,155 @@
+{
+  "schema_version": "1.0.0",
+  "cdrl_id": "CDRL-AI-SUPPORT-M12",
+  "milestone": "semana-13-m12",
+  "repository": "https://github.com/AngelesVE/ai-support-engine-equipo5",
+  "team_order": [
+    "Rubén Carrera (RubenCH000)",
+    "María de los Ángeles Vázquez (AngelesVE)",
+    "David Vázquez (DazjoVaztru)"
+  ],
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "title": "Entorno reproducible, variables de entorno y respaldo Docker Compose",
+      "owner": "Rubén",
+      "branch": "rama-ruben",
+      "phase": "parte-1",
+      "required_in_phase1": true,
+      "deliverables": [
+        "Makefile",
+        ".env.example",
+        ".gitignore",
+        ".dockerignore",
+        "Dockerfile",
+        "docker-compose.yml"
+      ],
+      "tests": [
+        "tests/test_cdrl_m12.py::test_reproducibilidad_makefile_docker_y_env"
+      ],
+      "acceptance_criteria": "Un tercero puede preparar el entorno, verificar pruebas y levantar el servicio con make setup && make verify && make run o docker compose usando variables de entorno sin secretos embebidos."
+    },
+    {
+      "id": "REQ-02",
+      "title": "Catálogo CDRL y verificación automatizada machine-readable",
+      "owner": "Rubén",
+      "branch": "rama-ruben",
+      "phase": "parte-1",
+      "required_in_phase1": true,
+      "deliverables": [
+        "docs/cdrl_m12.json",
+        "scripts/verify_cdrl.py",
+        "artifacts/cdrl_verification_m12.json"
+      ],
+      "tests": [
+        "tests/test_cdrl_m12.py::test_cdrl_manifiesto_y_verificador_machine_readable"
+      ],
+      "acceptance_criteria": "El catálogo CDRL enlaza requisitos con entregables y pruebas, y el verificador emite un resultado JSON reproducible en artifacts/."
+    },
+    {
+      "id": "REQ-03",
+      "title": "Fixtures sintéticos y pruebas de caso normal, casos límite y fallo declarado",
+      "owner": "Rubén",
+      "branch": "rama-ruben",
+      "phase": "parte-1",
+      "required_in_phase1": true,
+      "deliverables": [
+        "data/fixtures_m12.json",
+        "tests/test_cdrl_m12.py",
+        "docs/adr-001-cdrl-m12.md",
+        "docs/reparto_m12.md",
+        "evidence/m12_parte1_ruben.md"
+      ],
+      "tests": [
+        "tests/test_cdrl_m12.py::test_caso_normal_api_y_contrato",
+        "tests/test_cdrl_m12.py::test_caso_limite_longitud_maxima_10000_y_exceso_10001",
+        "tests/test_cdrl_m12.py::test_caso_limite_unicode_ambiguo_y_reintento_generativo",
+        "tests/test_cdrl_m12.py::test_fallo_declarado_proveedor_caido_503_y_recuperacion"
+      ],
+      "acceptance_criteria": "Existen fixtures 100% sintéticos y pruebas automatizadas para caso normal, dos casos límite y un fallo declarado con recuperación."
+    },
+    {
+      "id": "REQ-04",
+      "title": "Seguridad, resistencia a prompt injection e higiene sin secretos",
+      "owner": "Rubén",
+      "branch": "rama-ruben",
+      "phase": "parte-1",
+      "required_in_phase1": true,
+      "deliverables": [
+        ".env.example",
+        ".gitignore",
+        "scripts/verify_cdrl.py"
+      ],
+      "tests": [
+        "tests/test_cdrl_m12.py::test_seguridad_inyeccion_y_no_fuga_en_errores",
+        "tests/test_cdrl_m12.py::test_higiene_sin_secretos_en_repo"
+      ],
+      "acceptance_criteria": "Las solicitudes maliciosas activan SECURITY con revisión humana, las respuestas de error no filtran detalles internos y el repositorio carece de credenciales o tokens."
+    },
+    {
+      "id": "REQ-05",
+      "title": "Ensayo operativo bajo carga con reporte de latencia p95",
+      "owner": "Ángeles",
+      "branch": "rama-angeles",
+      "phase": "parte-2",
+      "required_in_phase1": false,
+      "deliverables": [
+        "scripts/ensayo_operativo_m12.py",
+        "artifacts/ensayo_operativo_m12.json"
+      ],
+      "tests": [
+        "tests/test_ensayo_operativo_m12.py::test_ensayo_carga_y_p95"
+      ],
+      "acceptance_criteria": "El ensayo operativo ejecuta carga sintética reproducible y registra métricas p50, p95, p99 y tasa de error en artifacts/ensayo_operativo_m12.json."
+    },
+    {
+      "id": "REQ-06",
+      "title": "Ensayo de fallo declarado, recuperación y validación de seguridad bajo carga",
+      "owner": "Ángeles",
+      "branch": "rama-angeles",
+      "phase": "parte-2",
+      "required_in_phase1": false,
+      "deliverables": [
+        "scripts/ensayo_operativo_m12.py",
+        "artifacts/ensayo_operativo_m12.json",
+        "evidence/m12_parte2_angeles.md"
+      ],
+      "tests": [
+        "tests/test_ensayo_operativo_m12.py::test_ensayo_fallo_y_recuperacion",
+        "tests/test_ensayo_operativo_m12.py::test_ensayo_seguridad_sin_fugas"
+      ],
+      "acceptance_criteria": "El ensayo documenta la inyección de un fallo controlado, la recuperación al estado sano y ausencia de fugas de error en el reporte JSON y la evidencia."
+    },
+    {
+      "id": "REQ-07",
+      "title": "Runbook operativo con diagnóstico, recuperación y rollback",
+      "owner": "David",
+      "branch": "rama-david",
+      "phase": "parte-3",
+      "required_in_phase1": false,
+      "deliverables": [
+        "docs/runbook_m12.md"
+      ],
+      "tests": [
+        "tests/test_trazabilidad_runbook_m12.py::test_runbook_completo"
+      ],
+      "acceptance_criteria": "El runbook detalla procedimientos verificables de diagnóstico, recuperación ante fallo 503/Ollama/Docker y rollback por SHA o tag."
+    },
+    {
+      "id": "REQ-08",
+      "title": "Informe final con trazabilidad requisitos-pruebas, p95, límites y evidencia semanal",
+      "owner": "David",
+      "branch": "rama-david",
+      "phase": "parte-3",
+      "required_in_phase1": false,
+      "deliverables": [
+        "docs/informe_m12.md",
+        "evidence/m12_semana13.md"
+      ],
+      "tests": [
+        "tests/test_trazabilidad_runbook_m12.py::test_informe_enlaza_requisitos_y_pruebas"
+      ],
+      "acceptance_criteria": "El informe enlaza todos los REQ-* con sus pruebas, reporta p95 y fallos observados sin exagerar conclusiones y deja lista la evidencia para el tag semanal."
+    }
+  ]
+}
