@@ -1,0 +1,185 @@
+{
+  "schema_version": "1.0.0",
+  "cdrl_id": "CDRL-AI-SUPPORT-M12",
+  "milestone": "semana-13-m12",
+  "generated_at_utc": "2026-11-29T22:59:50.461030+00:00",
+  "git": {
+    "branch": "rama-ruben",
+    "commit_sha": "d8f31eab209a56fa9a461ec7dc91913c8a635937"
+  },
+  "strict_mode": false,
+  "overall_status": "PASS_PARTIAL_PHASE1",
+  "summary": {
+    "total_requirements": 8,
+    "passed": 4,
+    "pending_teammate": 4,
+    "failed": 0
+  },
+  "security_hygiene": {
+    "status": "PASS",
+    "scanned_files": 35,
+    "env_in_gitignore": true,
+    "env_tracked_in_git": false,
+    "findings": []
+  },
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "title": "Entorno reproducible, variables de entorno y respaldo Docker Compose",
+      "owner": "Rubén",
+      "branch": "rama-ruben",
+      "phase": "parte-1",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "deliverables_present": [
+        "Makefile",
+        ".env.example",
+        ".gitignore",
+        ".dockerignore",
+        "Dockerfile",
+        "docker-compose.yml"
+      ],
+      "deliverables_missing": [],
+      "tests_present": [
+        "tests/test_cdrl_m12.py::test_reproducibilidad_makefile_docker_y_env"
+      ],
+      "tests_missing": []
+    },
+    {
+      "id": "REQ-02",
+      "title": "Catálogo CDRL y verificación automatizada machine-readable",
+      "owner": "Rubén",
+      "branch": "rama-ruben",
+      "phase": "parte-1",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "deliverables_present": [
+        "docs/cdrl_m12.json",
+        "scripts/verify_cdrl.py",
+        "artifacts/cdrl_verification_m12.json"
+      ],
+      "deliverables_missing": [],
+      "tests_present": [
+        "tests/test_cdrl_m12.py::test_cdrl_manifiesto_y_verificador_machine_readable"
+      ],
+      "tests_missing": []
+    },
+    {
+      "id": "REQ-03",
+      "title": "Fixtures sintéticos y pruebas de caso normal, casos límite y fallo declarado",
+      "owner": "Rubén",
+      "branch": "rama-ruben",
+      "phase": "parte-1",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "deliverables_present": [
+        "data/fixtures_m12.json",
+        "tests/test_cdrl_m12.py",
+        "docs/adr-001-cdrl-m12.md",
+        "docs/reparto_m12.md",
+        "evidence/m12_parte1_ruben.md"
+      ],
+      "deliverables_missing": [],
+      "tests_present": [
+        "tests/test_cdrl_m12.py::test_caso_normal_api_y_contrato",
+        "tests/test_cdrl_m12.py::test_caso_limite_longitud_maxima_10000_y_exceso_10001",
+        "tests/test_cdrl_m12.py::test_caso_limite_unicode_ambiguo_y_reintento_generativo",
+        "tests/test_cdrl_m12.py::test_fallo_declarado_proveedor_caido_503_y_recuperacion"
+      ],
+      "tests_missing": []
+    },
+    {
+      "id": "REQ-04",
+      "title": "Seguridad, resistencia a prompt injection e higiene sin secretos",
+      "owner": "Rubén",
+      "branch": "rama-ruben",
+      "phase": "parte-1",
+      "required_in_phase1": true,
+      "status": "PASS",
+      "deliverables_present": [
+        ".env.example",
+        ".gitignore",
+        "scripts/verify_cdrl.py"
+      ],
+      "deliverables_missing": [],
+      "tests_present": [
+        "tests/test_cdrl_m12.py::test_seguridad_inyeccion_y_no_fuga_en_errores",
+        "tests/test_cdrl_m12.py::test_higiene_sin_secretos_en_repo"
+      ],
+      "tests_missing": []
+    },
+    {
+      "id": "REQ-05",
+      "title": "Ensayo operativo bajo carga con reporte de latencia p95",
+      "owner": "Ángeles",
+      "branch": "rama-angeles",
+      "phase": "parte-2",
+      "required_in_phase1": false,
+      "status": "PENDING_TEAMMATE",
+      "deliverables_present": [],
+      "deliverables_missing": [
+        "scripts/ensayo_operativo_m12.py",
+        "artifacts/ensayo_operativo_m12.json"
+      ],
+      "tests_present": [],
+      "tests_missing": [
+        "Archivo de prueba faltante: tests/test_ensayo_operativo_m12.py"
+      ]
+    },
+    {
+      "id": "REQ-06",
+      "title": "Ensayo de fallo declarado, recuperación y validación de seguridad bajo carga",
+      "owner": "Ángeles",
+      "branch": "rama-angeles",
+      "phase": "parte-2",
+      "required_in_phase1": false,
+      "status": "PENDING_TEAMMATE",
+      "deliverables_present": [],
+      "deliverables_missing": [
+        "scripts/ensayo_operativo_m12.py",
+        "artifacts/ensayo_operativo_m12.json",
+        "evidence/m12_parte2_angeles.md"
+      ],
+      "tests_present": [],
+      "tests_missing": [
+        "Archivo de prueba faltante: tests/test_ensayo_operativo_m12.py",
+        "Archivo de prueba faltante: tests/test_ensayo_operativo_m12.py"
+      ]
+    },
+    {
+      "id": "REQ-07",
+      "title": "Runbook operativo con diagnóstico, recuperación y rollback",
+      "owner": "David",
+      "branch": "rama-david",
+      "phase": "parte-3",
+      "required_in_phase1": false,
+      "status": "PENDING_TEAMMATE",
+      "deliverables_present": [],
+      "deliverables_missing": [
+        "docs/runbook_m12.md"
+      ],
+      "tests_present": [],
+      "tests_missing": [
+        "Archivo de prueba faltante: tests/test_trazabilidad_runbook_m12.py"
+      ]
+    },
+    {
+      "id": "REQ-08",
+      "title": "Informe final con trazabilidad requisitos-pruebas, p95, límites y evidencia semanal",
+      "owner": "David",
+      "branch": "rama-david",
+      "phase": "parte-3",
+      "required_in_phase1": false,
+      "status": "PENDING_TEAMMATE",
+      "deliverables_present": [],
+      "deliverables_missing": [
+        "docs/informe_m12.md",
+        "evidence/m12_semana13.md"
+      ],
+      "tests_present": [],
+      "tests_missing": [
+        "Archivo de prueba faltante: tests/test_trazabilidad_runbook_m12.py"
+      ]
+    }
+  ]
+}
