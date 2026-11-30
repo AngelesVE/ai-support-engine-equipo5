@@ -15,6 +15,36 @@ Reto práctico de la semana 12 (Bases de datos en la nube). Clasifica solicitude
 
 Nadie hace push directo a `main`: cada quien trabaja en su rama y se integra con Pull Request.
 
+## Guía rápida (Hito Semana 13 — M12)
+
+Requiere Python 3.12+ y `make` (Linux, macOS o WSL). No necesita Ollama para verificar.
+
+```bash
+make setup && make verify && make run
+```
+
+- `make setup`: crea `.venv`, instala dependencias y copia `.env.example` a `.env` si no existe.
+- `make verify`: corre todas las pruebas (`pytest`) y el verificador CDRL (`artifacts/cdrl_verification_m12.json`).
+- `make run`: levanta la API en `http://127.0.0.1:8000` (`GET /health`, `POST /api/analyze`, Swagger en `/docs`). Para cambiar el puerto: `make run APP_PORT=8012`.
+- `make verify-strict`: como `verify`, pero exige los 8 requisitos en `PASS` (cierre del hito).
+- `make rehearsal`: repite el ensayo de carga y regenera `artifacts/ensayo_operativo_m12.json`.
+- Alternativa con contenedores: `make compose-up` / `make compose-down` (ver el runbook para el modo generativo con Ollama).
+
+En Windows sin `make`, usa el Python del entorno virtual directamente, por ejemplo `.venv\Scripts\python -m pytest -v`.
+
+### Documentación y artefactos del M12
+
+| Qué | Dónde |
+|---|---|
+| Runbook operativo (diagnóstico, recuperación, rollback) | [`docs/runbook_m12.md`](docs/runbook_m12.md) |
+| Informe final (trazabilidad REQ-01..REQ-08, p95, límites) | [`docs/informe_m12.md`](docs/informe_m12.md) |
+| Catálogo CDRL | [`docs/cdrl_m12.json`](docs/cdrl_m12.json) |
+| Reparto del equipo en el hito | [`docs/reparto_m12.md`](docs/reparto_m12.md) |
+| Decisión de arquitectura | [`docs/adr-001-cdrl-m12.md`](docs/adr-001-cdrl-m12.md) |
+| Resultado del verificador CDRL | [`artifacts/cdrl_verification_m12.json`](artifacts/cdrl_verification_m12.json) |
+| Resultado del ensayo de carga y fallo | [`artifacts/ensayo_operativo_m12.json`](artifacts/ensayo_operativo_m12.json) |
+| Evidencia final de la semana 13 | [`evidence/m12_semana13.md`](evidence/m12_semana13.md) |
+
 ## Contrato común (lo respetan los dos motores)
 
 Entrada: `POST /api/analyze`
@@ -65,6 +95,8 @@ scripts/comparar_motores.py  comparativa y % de aciertos (Ángeles)
 tests/                 pruebas con pytest (cada quien las de su parte)
 evidence/              evidencias de ejecución
 docs/conclusion.md     conclusión de máximo 150 palabras
+docs/                  runbook, informe y catálogo CDRL del M12
+artifacts/             resultados machine-readable del M12
 ```
 
 ## Instalación
